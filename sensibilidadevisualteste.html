@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teste de Visão - Contraste Avançado</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: 40px;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .instructions {
+      max-width: 700px;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #333;
+    }
+
+    .instructions h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: #222;
+      font-weight: 500;
+    }
+
+    .instructions p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .instructions .highlight {
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 15px;
+    }
+
+    canvas {
+      background: #fff;
+      border-radius: 10px;
+      margin-top: 20px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      height: 24px; /* Espaço reservado, mas vazio */
+    }
+
+    #alertOverlay {
+      display: none;
+      position: fixed;
+      top:0;
+      left:0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.85);
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 100vh;
+      cursor: pointer;
+      user-select: none;
+      z-index: 1000;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div class="instructions">
+    <div class="highlight">Tape o olho esquerdo</div>
+    <h2>Teste de Contraste Visual</h2>
+    <p>
+      <strong>1)</strong> Posicione-se a uma distância de <strong>um braço estendido</strong> da tela.<br>
+      <strong>2)</strong> Observe atentamente a abertura no anel superior.<br>
+      <strong>3)</strong> Clique no segmento do anel inferior que corresponde à <strong>posição da abertura</strong>.<br>
+    </p>
+  </div>
+
+  <canvas id="visionCanvas" width="600" height="600"></canvas>
+  <div id="result"></div>
+
+  <div id="alertOverlay">Teste finalizado! Clique para ir para o próximo teste.</div>
+
+  <script>
+    const canvas = document.getElementById('visionCanvas');
+    const ctx = canvas.getContext('2d');
+    const result = document.getElementById('result');
+    const alertOverlay = document.getElementById('alertOverlay');
+
+    const totalSlices = 8;
+    const totalRounds = 10;
+
+    let currentRound = 1;
+    let openSlice = 0;
+    let score = 0;
+    let showIndicator = null;
+    let hoverSlice = null;
+    let selectedSlice = null;
+    let testEnded = false;
+
+    // Anel inferior
+    const largeRadius = 150;
+    const largeSliceWidth = 40;
+    const paddingAngle = 0.015;
+
+    // Anel superior
+    const baseSmallRadius = 40;
+    const smallSliceWidth = 20;
+    const modelYOffset = 250;
+    let currentOpacity = 0.1;
+
+    // Seleciona 3 rodadas aleatórias para serem muito difíceis
+    const difficultRounds = [];
+    while(difficultRounds.length < 3){
+      const r = Math.floor(Math.random() * totalRounds) + 1;
+      if (!difficultRounds.includes(r)) difficultRounds.push(r);
+    }
+
+    function drawRing(centerX, centerY, radius, width, openIndex, totalSlices, highlightIndex = null) {
+      const sliceAngle = (2 * Math.PI) / totalSlices;
+      for (let i = 0; i < totalSlices; i++) {
+        const startAngle = i * sliceAngle + paddingAngle;
+        const endAngle = (i + 1) * sliceAngle - paddingAngle;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        ctx.lineWidth = width;
+
+        if (i === openIndex) {
+          ctx.strokeStyle = "#fff";
+        } else if (i === highlightIndex) {
+          ctx.strokeStyle = "#D90404";
+        } else if (i === selectedSlice) {
+          ctx.strokeStyle = "#00a550";
+        } else {
+          ctx.strokeStyle = "#000";
+        }
+        ctx.stroke();
+      }
+    }
+
+    function drawUpperRing(centerX, centerY, radius, width, openIndex, totalSlices, opacity = 1) {
+      const sliceAngle = (2 * Math.PI) / totalSlices;
+      ctx.globalAlpha = opacity;
+
+      for (let i = 0; i < totalSlices; i++) {
+        const startAngle = i * sliceAngle;
+        const endAngle = (i + 1) * sliceAngle;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        ctx.lineWidth = width;
+        ctx.strokeStyle = (i === openIndex) ? "#fff" : "gray";
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = 1;
+    }
+
+    function drawIndicator(centerX, centerY) {
+      if (!showIndicator) return;
+      ctx.beginPath();
+      ctx.fillStyle = showIndicator === 'V' ? "green" : "red";
+      ctx.arc(centerX, centerY, 30, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.font = "40px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(showIndicator === 'V' ? "✓" : "✗", centerX, centerY);
+    }
+
+    function drawTest() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2 + 80;
+
+      openSlice = Math.floor(Math.random() * totalSlices);
+      showIndicator = null;
+      hoverSlice = null;
+      selectedSlice = null;
+
+      // Define a opacidade:
+      if (difficultRounds.includes(currentRound)) {
+        // Muito difícil, quase invisível:
+        currentOpacity = 0.01 + Math.random() * 0.04; // entre 0.01 e 0.05
+      } else {
+        // Fácil ou médio: alterna opacidade entre 0.1 a 0.3 (mais visível)
+        currentOpacity = 0.1 + Math.random() * 0.2;
+      }
+
+      drawRing(centerX, centerY, largeRadius, largeSliceWidth, null, totalSlices, hoverSlice);
+      drawUpperRing(centerX, centerY - modelYOffset, baseSmallRadius, smallSliceWidth, openSlice, totalSlices, currentOpacity);
+    }
+
+    function getMousePos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: evt.clientX - rect.left,
+        y: evt.clientY - rect.top
+      };
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (testEnded) return;
+      const pos = getMousePos(e);
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2 + 80;
+      const dx = pos.x - centerX;
+      const dy = pos.y - centerY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance >= largeRadius - largeSliceWidth / 2 && distance <= largeRadius + largeSliceWidth / 2) {
+        const angle = Math.atan2(dy, dx);
+        const normalizedAngle = angle < 0 ? angle + 2 * Math.PI : angle;
+        hoverSlice = Math.floor(normalizedAngle / ((2 * Math.PI) / totalSlices));
+      } else {
+        hoverSlice = null;
+      }
+      redraw();
+    });
+
+    canvas.addEventListener('click', (e) => {
+      if (testEnded) return;
+
+      const pos = getMousePos(e);
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2 + 80;
+      const dx = pos.x - centerX;
+      const dy = pos.y - centerY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < largeRadius - largeSliceWidth / 2 || distance > largeRadius + largeSliceWidth / 2) {
+        // Clique fora do anel inferior - não faz nada
+        return;
+      }
+
+      const angle = Math.atan2(dy, dx);
+      const normalizedAngle = angle < 0 ? angle + 2 * Math.PI : angle;
+      selectedSlice = Math.floor(normalizedAngle / ((2 * Math.PI) / totalSlices));
+
+      if (selectedSlice === openSlice) {
+        score++;
+        showIndicator = 'V';
+      } else {
+        showIndicator = 'X';
+      }
+      redraw();
+
+      setTimeout(() => {
+        if (currentRound < totalRounds) {
+          currentRound++;
+          drawTest();
+        } else {
+          testEnded = true;
+          alertOverlay.style.display = 'block';
+        }
+      }, 700);
+    });
+
+    alertOverlay.addEventListener('click', () => {
+      window.location.href = "sensibilidadevisualteste2.html";
+    });
+
+    function redraw() {
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2 + 80;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawRing(centerX, centerY, largeRadius, largeSliceWidth, null, totalSlices, hoverSlice);
+      drawUpperRing(centerX, centerY - modelYOffset, baseSmallRadius, smallSliceWidth, openSlice, totalSlices, currentOpacity);
+      drawIndicator(centerX, centerY);
+    }
+
+    drawTest();
+  </script>
+</body>
+</html>

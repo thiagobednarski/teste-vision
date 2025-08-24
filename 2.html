@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aviso - Bella Visão</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --vermelho: #d90404;
+        --texto: #222;
+        --fundo: #f7f9fa;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--fundo);
+        font-family: "Inter", sans-serif;
+        color: var(--texto);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 600px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        padding: 40px 30px;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      p {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        color: #555;
+        text-align: justify;
+      }
+
+      button {
+        padding: 14px 30px;
+        font-size: 1rem;
+        background-color: var(--vermelho);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #c72f3a;
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 30px 20px;
+        }
+
+        h1 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Antes de começar, leia com atenção</h1>
+      <p>
+        O Teste de Visão Online da Bella Visão foi
+        desenvolvido como uma ferramenta digital de autoavaliação inicial da
+        acuidade visual. Ele não substitui uma consulta médica presencial e não
+        deve ser utilizado como diagnóstico profissional. Os resultados
+        apresentados têm caráter exclusivamente informativo e podem variar de
+        acordo com o dispositivo utilizado e as condições de ambiente. As
+        empresas do Grupo Bella Visão não se responsabilizam por quaisquer
+        interpretações incorretas, decisões ou ações tomadas com base nos
+        resultados do teste, nem por quaisquer informações fornecidas pelo
+        usuário durante a utilização da plataforma. Para uma avaliação precisa
+        da visão, recomenda-se sempre consultar um profissional qualificado.
+        Este teste destina-se apenas a auxiliar na percepção inicial de
+        alterações visuais e não substitui exames clínicos ou orientações
+        médicas especializadas.
+      </p>
+
+      <button onclick="prosseguir()">Estou ciente e quero continuar</button>
+    </div>
+
+    <script>
+      function prosseguir() {
+        alert("Continuando para o teste...");
+        // Redirecionar ou avançar para próxima etapa
+      }
+    </script>
+  </body>
+</html>

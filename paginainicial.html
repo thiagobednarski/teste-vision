@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste de Visão - Bella Visão</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --vermelho-vivo: #D90404;
+      --cinza-claro: #f0f0f0;
+      --fundo: #111;
+      --texto: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--fundo);
+      color: var(--texto);
+      font-family: 'Inter', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .eye-icon {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 30px;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    h1 {
+      font-size: 2em;
+      font-weight: 300;
+      line-height: 1.4;
+      margin-bottom: 30px;
+      color: var(--cinza-claro);
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 16px;
+      font-size: 1.1em;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+      border: none;
+    }
+
+    .button-primary {
+      background-color: var(--vermelho-vivo);
+      color: white;
+    }
+    .button-primary:hover {
+      background-color: #b4192f;
+    }
+
+    .button-secondary {
+      background-color: transparent;
+      color: white;
+      border: 1.5px solid white;
+    }
+    .button-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.6em;
+      }
+      .eye-icon {
+        width: 90px;
+        height: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Novo Olho minimalista inspirado no design acima -->
+    <div class="eye-icon">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 32c6.5-11.1 18.5-18 30-18s23.5 6.9 30 18c-6.5 11.1-18.5 18-30 18S8.5 43.1 2 32z"
+              fill="none" stroke="var(--vermelho-vivo)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="9" fill="var(--vermelho-vivo)" opacity="0.2"/>
+        <circle cx="32" cy="32" r="4.5" fill="var(--vermelho-vivo)"/>
+      </svg>
+    </div>
+
+    <h1>Teste de Visão<br>Online da Bella Visão</h1>
+
+    <button class="button-primary" onclick="iniciarTeste()">Teste a sua visão</button>
+    <button class="button-secondary" onclick="selecionarTeste()">Ou selecione um teste específico</button>
+  </div>
+
+  <script>
+    function iniciarTeste() {
+      alert("Iniciando teste de visão...");
+    }
+    function selecionarTeste() {
+      alert("Escolha um teste específico.");
+    }
+  </script>
+</body>
+</html>

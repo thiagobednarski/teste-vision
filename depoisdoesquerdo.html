@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preparação do Olho</title>
+  <style>
+    :root {
+      --vermelho: #D90404;
+      --cinza-escuro: #333;
+      --cinza-claro: #666;
+      --fundo: #f5f7fa;
+      --fonte: 'Arial', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--fonte);
+      background-color: var(--fundo);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: var(--cinza-escuro);
+    }
+
+    .container {
+      text-align: center;
+      max-width: 600px;
+      padding: 20px;
+    }
+
+    .titulo {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      font-size: 20px;
+      color: var(--cinza-claro);
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      background-color: var(--vermelho);
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #b00303;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="titulo">Agora é o Olho Direito?</h1>
+    <p class="subtitulo">Tape o olho Direito com a mão.</p>
+    <button class="btn" onclick="iniciarTeste()">Continuar</button>
+  </div>
+
+  <script>
+    function iniciarTeste() {
+      // Substitua esta linha para redirecionar ou carregar a próxima tela
+      alert("Teste iniciado!");
+      // Exemplo: window.location.href = "teste.html";
+    }
+  </script>
+</body>
+</html>

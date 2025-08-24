@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultado dos Testes Visuais</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f2f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 24px;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 900px;
+      width: 90%;
+    }
+
+    .box {
+      flex: 1;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .left {
+      background-color: #fafafa;
+    }
+
+    .right {
+      border-left: 1px solid #ddd;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .result-item {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .result-status {
+      font-weight: bold;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    .cta {
+      margin-top: 25px;
+    }
+
+    .cta button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: 2px solid #007bff;
+      color: #007bff;
+      background: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .cta button:hover {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .illustration {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>👁️‍🗨️ Olha como está a sua visão!</h2>
+
+  <div class="container">
+    <div class="box left">
+      <div class="result-item">
+        <strong>Acuidade Visual:</strong>
+        <div id="acuityResult" class="result-status"></div>
+      </div>
+      <div class="result-item">
+        <strong>Sensibilidade Visual ao Contraste:</strong>
+        <div id="contrastResult" class="result-status"></div>
+      </div>
+    </div>
+
+    <div class="box right">
+      <div class="illustration">👓</div>
+      <strong>Encontre uma Ótica Bella Visão perto de você.</strong>
+      <p class="subtitle">Consulte sempre um profissional da visão para um exame oftalmológico completo.</p>
+      <div class="cta">
+        <button onclick="alert('Localizador de óticas será implementado em breve!')">Mostrar especialistas próximos</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simulação dos resultados com base nos testes anteriores
+    const acertosOlhoEsquerdo = 9; // você pode alterar dinamicamente
+    const acertosOlhoDireito = 9;  // conforme os testes reais
+    const totalTestes = 10;
+
+    function avaliarCondicao(acertos) {
+      return acertos >= 9 ? "✅ Saudável" : "⚠️ Pode estar reduzida";
+    }
+
+    document.getElementById("acuityResult").textContent = avaliarCondicao(acertosOlhoEsquerdo);
+    document.getElementById("contrastResult").textContent = avaliarCondicao(acertosOlhoDireito);
+  </script>
+
+</body>
+</html>
